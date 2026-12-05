@@ -93,11 +93,11 @@ Chọn **1 trong 2** đường dẫn bên dưới để thêm vào Shadowrocket:
 
 * **Bản Dedicated (Khuyên dùng — Tối ưu riêng cho Shadowrocket):**
   ```text
-  https://raw.githubusercontent.com/Hosybinh/Module-Shadowrocket/master/Module/NguyenNgocAnhTu_Shadowrocket.module
+  https://raw.githubusercontent.com/Hosybinh/Module-Shadowrocket/master/Module/AIO.module
   ```
 * **Bản Main Premium (Đầy đủ tính năng mở rộng):**
   ```text
-  https://raw.githubusercontent.com/Hosybinh/Module-Shadowrocket/master/Module/NguyenNgocAnhTu_Premium.module
+  https://raw.githubusercontent.com/Hosybinh/Module-Shadowrocket/master/Module/AIO-PREMIUM.module
   ```
 
 > 📂 **Thư mục chứa toàn bộ Module & Scripts:** [`github.com/Hosybinh/Module-Shadowrocket/tree/master/Module`](https://github.com/Hosybinh/Module-Shadowrocket/tree/master/Module)
