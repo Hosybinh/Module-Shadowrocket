@@ -1,13 +1,13 @@
-#!url=https://raw.githubusercontent.com/Hosybinh/hosybinh.github.io/refs/heads/main/module/10-APP-PREMIUM.conf
-#!name=UNLOCK 10+ APP PREMIUM
-#!desc=Bản mod UNLOCK 10+ APP PREMIUM
+#!url=https://raw.githubusercontent.com/Hosybinh/Module-Shadowrocket/refs/heads/main/Module/AIO.module
+#!name=Module Shadowrocket VIP
+#!desc=Mở khóa 350+ App VIP (Locket Gold 2099 + 35 Bộ Lọc Camera VIP, Video 60s, Spotify, YouTube Premium, 135+ RevenueCat Apps VIP, iTunes 287+ Apps VIP...). Chặn Quảng Cáo 100% (Rule-Sets Ads/Tracking/Malware/HostsVN/QC App VN). Gaming DIRECT. Tối ưu Banking VN, GeoIP VN, Không Hijack DNS, Chặn iOS OTA & App Store Ads. | v1.0.0final (2026-12-5)
 #!author=HoSyBinh
 #!homepage=https://hosybinh.github.io
 #!tgchannel=https://t.me/HoSyBinh
-#!configUrl=https://raw.githubusercontent.com/Hosybinh/hosybinh.github.io/refs/heads/main/module/10-APP-PREMIUM.conf
+#!configUrl=https://raw.githubusercontent.com/Hosybinh/Module-Shadowrocket/refs/heads/main/Module/AIO.module
 #!icon=https://module-ios.netlify.app/assets/img/shadowrocket.webp
 #!howtouse=Shadowrocket
-#Shadowrocket Configuration - UNLOCK 10+ APP PREMIUM
+#Shadowrocket Configuration - UNLOCK 350+ APP PREMIUM
 
 [General]
 bypass-system = true
