@@ -6,7 +6,7 @@
 <br>
 
 <!-- STATUS BADGES -->
-<a href="https://github.com/Hosybinh/Module-Shadowrocket/releases"><img src="https://img.shields.io/badge/VERSION-v1.0--beta-FF2A5F?style=for-the-badge&logo=rocket&logoColor=white&labelColor=111115" alt="Version"/></a>
+<a href="https://github.com/Hosybinh/Module-Shadowrocket/releases"><img src="https://img.shields.io/badge/VERSION-v1.0-FF2A5F?style=for-the-badge&logo=rocket&logoColor=white&labelColor=111115" alt="Version"/></a>
 &nbsp;
 <a href="https://github.com/Hosybinh/Module-Shadowrocket"><img src="https://img.shields.io/badge/CLIENT-SHADOWROCKET_ONLY-FFD166?style=for-the-badge&logo=apple&logoColor=111115&labelColor=111115" alt="Client"/></a>
 &nbsp;
@@ -74,7 +74,7 @@
     </td>
     <td align="center" width="20%">
       <h3>🏷️ Phiên Bản Hiện Tại</h3>
-      <p><b><code>v1.0-beta</code></b><br><sub>Phát hành mới nhất</sub></p>
+      <p><b><code>v1.0</code></b><br><sub>Phát hành mới nhất</sub></p>
     </td>
   </tr>
 </table>
