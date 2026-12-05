@@ -9,17 +9,31 @@
 #!system=ios
 #!category=Hồ Sỹ Bình
 
-[General]
-# === Shadowrocket: Giảm trễ push notification & tránh lỗi hệ thống ===
-bypass-system = true
 
-udp-policy-not-supported-behaviour = DIRECT
-always-real-ip = %APPEND% *.srv.nintendo.net, *.stun.playstation.net, xbox.*.microsoft.com, *.xboxlive.com, *.turn.apple.com, *.stun.services.mozilla.com, *.battlenet.com, stun.*, stun.*.*, *.local, *.lan, *.msftconnecttest.com, *.msftncsi.com, captive.apple.com, time.apple.com, *.pool.ntp.org
-skip-proxy = %APPEND% 127.0.0.1, 192.168.0.0/16, 10.0.0.0/8, 172.16.0.0/12, 100.64.0.0/10, 169.254.0.0/16, 17.0.0.0/8, fe80::/10, fc00::/7, localhost, *.local, *.lan, *.internal, *.home.arpa, captive.apple.com, sequoia.apple.com, seed-sequoia.siri.apple.com, *.ls.apple.com, *.push.apple.com, *.ess.apple.com, detectportal.firefox.com, connectivitycheck.gstatic.com, clients3.google.com, www.msftconnecttest.com, www.msftncsi.com
-tun-excluded-routes = %APPEND% 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.0.0.0/24, 192.0.2.0/24, 192.88.99.0/24, 192.168.0.0/16, 198.51.100.0/24, 203.0.113.0/24, 224.0.0.0/4, 255.255.255.255/32, 239.255.255.250/32, ::1/128, fc00::/7, fe80::/10, ff00::/8
-force-http-engine-hosts = %APPEND% api.revenuecat.com:443, api.rc-backup.com:443, firebaseremoteconfig.googleapis.com:443
+[General]
+bypass-system = true
+skip-proxy = *.local, *.crashlytics.com
+tun-excluded-routes = 192.168.0.0/16, 10.0.0.0/8, 172.16.0.0/12
 
 [Rule]
+# Chặn thu hồi chứng chỉ Apple (Anti-Revoke)
+DOMAIN,ocsp.apple.com,REJECT
+DOMAIN,ocsp2.apple.com,REJECT
+DOMAIN,ppq.apple.com,REJECT
+DOMAIN,crl.apple.com,REJECT
+DOMAIN,certs.apple.com,REJECT
+DOMAIN,appattest.apple.com,REJECT
+DOMAIN,vpp.itunes.apple.com,REJECT
+DOMAIN,gdmf.apple.com,REJECT
+DOMAIN,mesu.apple.com,REJECT
+DOMAIN-SUFFIX,ocsp.apple.com,REJECT
+DOMAIN-SUFFIX,ppq.apple.com,REJECT
+DOMAIN-SUFFIX,certs.apple.com,REJECT
+DOMAIN-SUFFIX,crl.apple.com,REJECT
+
+AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,UDP)),REJECT
+AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,UDP)),REJECT
+
 # === SPOTIFY DIRECT DOMAINS (PERFECT PLAYBACK - NO AUDIO DROP) ===
 DOMAIN,accounts.spotify.com,DIRECT
 DOMAIN,login5.spotify.com,DIRECT
@@ -40,34 +54,12 @@ DOMAIN,identitytoolkit.googleapis.com,DIRECT
 DOMAIN,securetoken.googleapis.com,DIRECT
 DOMAIN,appleid.apple.com,DIRECT
 
-# === BLOCK QUIC FOR YOUTUBE, SPOTIFY & LOCKET (ÉP TCP CHO MITM BẮT 100%) ===
+# === BLOCK QUIC FOR YOUTUBE & SPOTIFY ===
 AND,((DOMAIN-SUFFIX,googlevideo.com), (PROTOCOL,UDP)),REJECT
 AND,((DOMAIN,youtubei.googleapis.com), (PROTOCOL,UDP)),REJECT
 AND,((DOMAIN,www.youtube.com), (PROTOCOL,UDP)),REJECT
 AND,((DOMAIN,firebaseremoteconfig.googleapis.com), (PROTOCOL,UDP)),REJECT
-AND,((DOMAIN,api.revenuecat.com), (PROTOCOL,UDP)),REJECT
-AND,((DOMAIN,api.rc-backup.com), (PROTOCOL,UDP)),REJECT
 AND,((DOMAIN-KEYWORD,spotify), (PROTOCOL,UDP)),REJECT
-AND,((DOMAIN,buy.itunes.apple.com), (PROTOCOL,UDP)),REJECT
-AND,((DOMAIN-SUFFIX,itunes.apple.com), (PROTOCOL,UDP)),REJECT
-AND,((DOMAIN,sub.store), (PROTOCOL,UDP)),REJECT
-
-# === BLOCK SENTRY TELEMETRY & CRASH REPORTING (CHỐNG BỊ REPORT TÀI KHOẢN KHI MOD RESPONSE) ===
-DOMAIN-SUFFIX,sentry.io,REJECT
-DOMAIN-SUFFIX,ingest.sentry.io,REJECT
-
-# === BLOCK iOS OTA UPDATES (Triệt để) ===
-DOMAIN,mesu.apple.com,REJECT
-DOMAIN,gdmf.apple.com,REJECT
-DOMAIN,updates-http.apple.com,REJECT
-DOMAIN,appldnld.apple.com,REJECT
-DOMAIN,swcdn.apple.com,REJECT
-DOMAIN,xp.apple.com,REJECT
-
-# === BLOCK APP STORE SEARCH ADS ===
-DOMAIN,searchads.apple.com,REJECT
-DOMAIN,iad.apple.com,REJECT
-DOMAIN,iadsdk.apple.com,REJECT
 
 # === BLOCK SPOTIFY ADS & TRACKERS 100% ===
 # Note: audio-ak and heads-ak must be DIRECT to stream audio smoothly
@@ -76,7 +68,6 @@ DOMAIN-SUFFIX,audio4-ak-spotify-com.akamaized.net,DIRECT
 DOMAIN-SUFFIX,heads-ak-spotify-com.akamaized.net,DIRECT
 DOMAIN-SUFFIX,heads4-ak-spotify-com.akamaized.net,DIRECT
 DOMAIN-SUFFIX,audio-fa.scdn.co,REJECT
-DOMAIN,spclient.wg.spotify.com,DIRECT
 DOMAIN-KEYWORD,spotify-ads,REJECT
 DOMAIN-SUFFIX,ads-fa.spotify.com,REJECT
 DOMAIN-SUFFIX,analytics.spotify.com,REJECT
