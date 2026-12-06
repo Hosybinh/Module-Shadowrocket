@@ -1,13 +1,15 @@
-#!url=https://raw.githubusercontent.com/Hosybinh/Module-Shadowrocket/refs/heads/main/Module/AIO-PREMIUM.module
+#!url=https://raw.githubusercontent.com/Hosybinh/hosybinh.github.io/refs/heads/main/module/AIO.module
+#!url=https://raw.githubusercontent.com/Hosybinh/hosybinh.github.io/refs/heads/main/module/AIO.conf
+#!url=https://raw.githubusercontent.com/Hosybinh/hosybinh.github.io/refs/heads/main/module/AIO.conf
 #!name=Module Shadowrocket VIP
-#!desc=Module shadowrockt mở khóa 350+ App VIP (Locket Gold 2099 + 35 Bộ Lọc Camera VIP, Video 60s, Spotify, YouTube Premium, 135+ RevenueCat Apps VIP, iTunes 287+ Apps VIP...). Chặn Quảng Cáo 100% (Rule-Sets Ads/Tracking/Malware/HostsVN/QC App VN). Gaming DIRECT. Tối ưu Banking VN, GeoIP VN, Không Hijack DNS, Chặn iOS OTA & App Store Ads. | v1.0.0 (2026-12-05)
-#!version=3.2.6-apex
-#!date=2026-12-05
-#!author=Hồ Sỹ Bình
-#!homepage=https://github.com/hosybinh/Module-Shadowrocket
-#!icon=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/VIP.png
-#!system=ios
-#!category=Hồ Sỹ Bình
+#!desc=Bản mod mở khoá tính năng premium các app như: Mở khoá locket gold( quay 45s, up ảnh, camera theme,..), Spotify + Youtube Premium, Soundcloud Go+,...
+#!author=HoSyBinh
+#!homepage=https://hosybinh.github.io
+#!tgchannel=https://t.me/HoSyBinh
+#!configUrl=https://raw.githubusercontent.com/Hosybinh/hosybinh.github.io/refs/heads/main/module/AIO.conf
+#!icon=https://module-ios.netlify.app/assets/img/shadowrocket.webp
+#!howtouse=Shadowrocket
+#Shadowrocket Configuration - ALL IN ONE
 
 [General]
 bypass-system = true
@@ -82,121 +84,58 @@ DOMAIN,audio-sp-dca.pscdn.co,REJECT
 DOMAIN,audio-sp-lon.pscdn.co,REJECT
 DOMAIN,podcastads.spotify.com,REJECT
 
-# ===========================================================
-# === CHẶN QUẢNG CÁO + CỜ BẠC/CÁ ĐỘ + LỪA ĐẢO (API RULE-SET) ===
-# ===========================================================
-
+# === ADBLOCK & THREAT PROTECTION (PURE ADBLOCK + BANKING PROTECT) ===
 # --- Ngân hàng & Ví điện tử VN (PIN DIRECT, không bao giờ bị chặn nhầm) ---
-RULE-SET,https://raw.githubusercontent.com/K4Z3X0R/NguyenNgocAnhTu/master/Rules/Banking_VN.list,DIRECT
+RULE-SET,https://raw.githubusercontent.com/Hosybinh/Module-Shadowrocket/refs/heads/main/Rules/Banking_VN.list,DIRECT
 
 # --- Chặn Quảng Cáo (Ad Block) ---
-RULE-SET,https://raw.githubusercontent.com/K4Z3X0R/NguyenNgocAnhTu/master/Rules/Ads.list,REJECT-DROP
+RULE-SET,https://raw.githubusercontent.com/Hosybinh/Module-Shadowrocket/refs/heads/main/Rules/Ads.list,REJECT-DROP
 
 # --- Chặn Tracking & Analytics ---
-RULE-SET,https://raw.githubusercontent.com/K4Z3X0R/NguyenNgocAnhTu/master/Rules/Tracking.list,REJECT
+RULE-SET,https://raw.githubusercontent.com/Hosybinh/Module-Shadowrocket/refs/heads/main/Rules/Tracking.list,REJECT
 
 # --- Chặn Cá độ / Cờ bạc ---
-RULE-SET,https://raw.githubusercontent.com/K4Z3X0R/NguyenNgocAnhTu/master/Rules/Gambling.list,REJECT
+RULE-SET,https://raw.githubusercontent.com/Hosybinh/Module-Shadowrocket/refs/heads/main/Rules/Gambling.list,REJECT
 
 # --- Chống Lừa đảo & Phishing từ cộng đồng HostsVN (BigDargon) ---
 RULE-SET,https://raw.githubusercontent.com/bigdargon/hostsVN/ebf258b82187e501a96ce4f0af197f3956eba0c0/extensions/threat/surge-rule.conf,REJECT
 
 # --- Dịch vụ nội địa (Ngân hàng, App VN, Apple CDN) kết nối trực tiếp ---
-RULE-SET,https://raw.githubusercontent.com/K4Z3X0R/NguyenNgocAnhTu/master/Rules/Direct.list,DIRECT
+RULE-SET,https://raw.githubusercontent.com/Hosybinh/Module-Shadowrocket/refs/heads/main/Rules/Direct.list,DIRECT
 
 # --- Gaming DIRECT (Giảm ping, không qua Proxy) ---
-RULE-SET,https://raw.githubusercontent.com/K4Z3X0R/NguyenNgocAnhTu/master/Rules/Gaming_Direct.list,DIRECT
+RULE-SET,https://raw.githubusercontent.com/Hosybinh/Module-Shadowrocket/refs/heads/main/Rules/Gaming_Direct.list,DIRECT
 
 # --- GeoIP Việt Nam → DIRECT (Tối ưu traffic nội địa) ---
 IP-CIDR,0.0.0.0/32,REJECT,no-resolve
 GEOIP,VN,DIRECT
 
-
-[Header Rewrite]
-# === FIREBASE REMOTE CONFIG & REVENUECAT CACHE-BUST (LOCKET GOLD 45S + RC APPS) ===
-^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+ header-del If-None-Match
-^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+ header-del if-none-match
-^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+ header-del If-Modified-Since
-^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+ header-del if-modified-since
-^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+ header-del x-goog-if-none-match
-^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+ header-del X-Goog-If-None-Match
-# === REVENUECAT REMOVE ETAG (APPLIES TO LOCKET + 70+ REVENUECAT APPS) ===
-^https?:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers(\/.*)?\/?) header-del X-RevenueCat-ETag
-^https?:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers(\/.*)?\/?) header-del x-revenuecat-etag
-^https?:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers(\/.*)?\/?) header-del If-None-Match
-^https?:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers(\/.*)?\/?) header-del If-Modified-Since
-^https?:\/\/api\.rc-backup\.com\/.+\/(receipts$|subscribers(\/.*)?\/?) header-del X-RevenueCat-ETag
-^https?:\/\/api\.rc-backup\.com\/.+\/(receipts$|subscribers(\/.*)?\/?) header-del x-revenuecat-etag
-^https?:\/\/api\.rc-backup\.com\/.+\/(receipts$|subscribers(\/.*)?\/?) header-del If-None-Match
-^https?:\/\/api\.rc-backup\.com\/.+\/(receipts$|subscribers(\/.*)?\/?) header-del If-Modified-Since
-
-# === ITUNES REMOVE CACHE HEADERS ===
-^https?:\/\/buy\.itunes\.apple\.com\/verifyReceipt$ header-del If-None-Match
-^https?:\/\/buy\.itunes\.apple\.com\/verifyReceipt$ header-del If-Modified-Since
-
-# === VSCO REMOVE CACHE HEADERS ===
-^https?:\/\/vsco\.co\/api\/subscriptions\/ header-del If-None-Match
-^https?:\/\/vsco\.co\/api\/subscriptions\/ header-del If-Modified-Since
-
-# === SPOTIFY PROTO REMOVE CACHE HEADERS (CRITICAL for sp-proto script) ===
-^https?:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:\d+)?)\/bootstrap\/v1\/bootstrap$ header-del if-none-match
-^https?:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:\d+)?)\/user-customization-service\/v1\/customize$ header-del if-none-match
-
-# === SPOTIFY PREMIUM CACHE-BUST (giữ patch /v1/me & identity/v3/me không bị 304 cache đè) ===
-^https?:\/\/api\.spotify\.com\/v1\/me$ header-del If-None-Match
-^https?:\/\/api\.spotify\.com\/v1\/me$ header-del If-Modified-Since
-^https?:\/\/api\.spotify\.com\/v1\/me$ header-del ETag
-^https?:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:\d+)?)\/(identity\/v3\/me|device-capabilities\/v1\/capabilities|user-attributes\/v\d+\/attributes)$ header-del If-None-Match
-^https?:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:\d+)?)\/(identity\/v3\/me|device-capabilities\/v1\/capabilities|user-attributes\/v\d+\/attributes)$ header-del If-Modified-Since
-^https?:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:\d+)?)\/(identity\/v3\/me|device-capabilities\/v1\/capabilities|user-attributes\/v\d+\/attributes)$ header-del ETag
-
-[URL Rewrite]
-# === YOUTUBE ADS & MIDROLL/VMAP REJECT ===
-^https?:\/\/[\w-]+\.googlevideo\.com\/(?!(dclk_video_ads|videoplayback\?)).+&oad - reject-200
-^https?:\/\/(www|s)\.youtube\.com\/api\/stats\/ads - reject-200
-^https?:\/\/(www|s)\.youtube\.com\/(pagead|ptracking) - reject-200
-^https?:\/\/s\.youtube\.com\/api\/stats\/qoe\?adcontext - reject-200
-^https?:\/\/(www|s)\.youtube\.com\/get_midroll_info - reject-200
-^https?:\/\/(www|s)\.youtube\.com\/get_vmap - reject-200
-(^https?:\/\/[\w-]+\.googlevideo\.com\/(?!dclk_video_ads).+?)&ctier=L(&.+?),ctier,(.+) $1$2$3 302
-
-# === SPOTIFY ADS REJECT ===
-^https?:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:\d+)?)\/ad-logic\/ - reject-200
-^https?:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:\d+)?)\/ads\/ - reject-200
-
-# === SPOTIFY CANVAS & STORYLINES BLOCK (Tiết kiệm data & pin) ===
-^https?:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:\d+)?)\/canvaz-cache\/ - reject-200
-^https?:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:\d+)?)\/storylines\/ - reject-200
-
-# === TIKTOK ADS REJECT ===
-^https?:\/\/.*\.musical\.ly\/(.*\/)?api\/ad\/ - reject-200
-^https?:\/\/.*\.tiktokv\.com\/(.*\/)?api\/ad\/ - reject-200
-^https?:\/\/.*\.tiktokv\.com\/aweme\/v\d\/ad\/ - reject-200
-
-# === BILIBILI ADS & SPLASH REJECT ===
-^https?:\/\/app\.bilibili\.com\/x\/v2\/splash\/show - reject-200
-^https?:\/\/api\.bilibili\.com\/x\/vip\/ads\/material\/report - reject-200
-^https?:\/\/app\.bilibili\.com\/bilibili\.app\.interface\.v1\.Search\/Default - reject-200
-
-[Map Local]
-# === YOUTUBE - Block initplayback preroll ads ===
-^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&oad data-type=text data="" status-code=200
-
 [Script]
+
+#Sub-Store
+#hostname = sub.store
+Sub-Store Core=type=http-request,pattern=^https?:\/\/sub\.store\/((download)|api\/(preview|sync|(utils\/node-info))),script-path=https://github.com/sub-store-org/Sub-Store/releases/latest/download/sub-store-1.min.js,requires-body=true,timeout=120
+Sub-Store Simple=type=http-request,pattern=^https?:\/\/sub\.store,script-path=https://github.com/sub-store-org/Sub-Store/releases/latest/download/sub-store-0.min.js,requires-body=true
+Sub-Store Sync=type=cron,cronexp=0 0 * * *,wake-system=1,timeout=120,script-path=https://github.com/sub-store-org/Sub-Store/releases/latest/download/cron-sync-artifacts.min.js
+#************************************#
+
 # 🎵 Spotify Premium (app2smile — Proto + JSON handler: Mở khóa Premium, bỏ shuffle, chất lượng cao)
 Spotify_JSON = type=http-request, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:\d+)?)\/(?:artistview\/v1\/artist|album-entity-view\/v2\/album)\/, requires-body=0, script-path=https://raw.githubusercontent.com/app2smile/rules/df6366a7024e0b3f0aa3510c5b791eea6f3cba89/js/spotify-json.js
 Spotify_Proto = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:\d+)?)\/(?:bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize)$, requires-body=1, binary-body-mode=1, max-size=0, script-path=https://raw.githubusercontent.com/app2smile/rules/df6366a7024e0b3f0aa3510c5b791eea6f3cba89/js/spotify-proto.js, script-update-interval=0
 Spotify_Premium = type=http-response, pattern=^https?:\/\/(api\.spotify\.com\/v1\/me|.*spclient.*\.spotify\.com(:443)?\/(identity\/v3\/me|device-capabilities\/v1\/capabilities|user-attributes\/v\d+\/attributes|melody\/v1\/check_license)), requires-body=1, max-size=-1, timeout=30, script-path=https://raw.githubusercontent.com/Hosybinh/Module-Shadowrocket/refs/heads/main/Module/js/spotify.js?v=3.2.6
 
-# 💛 Locket Gold
-revenuecat = type=http-response, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$), script-path=https://raw.githubusercontent.com/Hosybinh/Module-Shadowrocket/refs/heads/main/Module/js/LocketVip.js, requires-body=true, max-size=-1, timeout=60
-deleteHeader = type=http-request, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers), script-path=https://raw.githubusercontent.com/Hosybinh/Module-Shadowrocket/refs/heads/main/Module/js/deleteHeader.js, timeout=60
-locket_rc = type=http-response, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+, script-path=https://raw.githubusercontent.com/Hosybinh/Module-Shadowrocket/refs/heads/main/Module/js/LocketUnlocked.v2.js, requires-body=true, max-size=-1, timeout=60, script-update-interval=0
+#LocketGold
+#hostname = api.revenuecat.com, firebaseremoteconfig.googleapis.com
+revenuecat = type=http-response, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$), script-path=https://raw.githubusercontent.com/Hosybinh/hosybinh.github.io/refs/heads/main/module/js/LocketVip.js, requires-body=true, max-size=-1, timeout=60
+deleteHeader = type=http-request, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers), script-path=https://raw.githubusercontent.com/Hosybinh/hosybinh.github.io/refs/heads/main/module/js/deleteHeader.js, timeout=60
+locket_rc = type=http-response, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+, script-path=https://raw.githubusercontent.com/Hosybinh/hosybinh.github.io/refs/heads/main/module/js/LocketUnlocked.v2.js, requires-body=true, max-size=-1, timeout=60, script-update-interval=0
+#************************************#
 
 #RevenueCatVip
 #hostname = api.revenuecat.com
-RevenueCatVip = type=http-response, pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com\/.+\/(receipts$|subscribers\/[^/]+$), script-path=https://raw.githubusercontent.com/Hosybinh/Module-Shadowrocket/refs/heads/main/Module/js/revenuecat.js, requires-body=true, max-size=-1, timeout=60
-RevenueCatDeleteHeader = type=http-request, pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com\/.+\/(receipts|subscribers), script-path=https://raw.githubusercontent.com/Hosybinh/Module-Shadowrocket/refs/heads/main/Module/js/deleteHeader.js, timeout=60
+RevenueCatVip = type=http-response, pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com\/.+\/(receipts$|subscribers\/[^/]+$), script-path=https://raw.githubusercontent.com/long788/Module_IOS/refs/heads/main/js/revenuecat.js, requires-body=true, max-size=-1, timeout=60
+#RevenueCatDeleteHeader = type=http-request, pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com\/.+\/(receipts|subscribers), script-path=https://raw.githubusercontent.com/Hosybinh/hosybinh.github.io/refs/heads/main/module/js/deleteHeader.js, timeout=60
+#************************************#
 
 # 📺 YouTube Premium — Full Response Handler (Chặn QC 100% + Nghe nhạc nền + PiP + Phụ đề Tiếng Việt)
 YouTube_Premium = type=http-response, pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch), requires-body=1, max-size=-1, binary-body-mode=1, timeout=30, script-path=https://raw.githubusercontent.com/Hosybinh/Module-Shadowrocket/refs/heads/main/Module/js/youtube.response.js?v=3.2.6, argument='{"lyricLang":"vi","captionLang":"vi","blockUpload":false,"blockImmersive":false,"blockShorts":false,"debug":false}'
