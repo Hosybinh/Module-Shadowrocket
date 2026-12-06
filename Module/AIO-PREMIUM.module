@@ -1,15 +1,12 @@
-#!url=https://raw.githubusercontent.com/Hosybinh/hosybinh.github.io/refs/heads/main/module/AIO.module
-#!url=https://raw.githubusercontent.com/Hosybinh/hosybinh.github.io/refs/heads/main/module/AIO.conf
-#!url=https://raw.githubusercontent.com/Hosybinh/hosybinh.github.io/refs/heads/main/module/AIO.conf
 #!name=Module Shadowrocket VIP
-#!desc=Bản mod mở khoá tính năng premium các app như: Mở khoá locket gold( quay 45s, up ảnh, camera theme,..), Spotify + Youtube Premium, Soundcloud Go+,...
+#!desc=Module Shadowrockt mở khoá 200+ app premium (locket gold: quay 45s, up ảnh từ thư viện, camera theme,..), Spotify + Youtube Premium, Soundcloud Go+,...
 #!author=HoSyBinh
 #!homepage=https://hosybinh.github.io
 #!tgchannel=https://t.me/HoSyBinh
-#!configUrl=https://raw.githubusercontent.com/Hosybinh/hosybinh.github.io/refs/heads/main/module/AIO.conf
+#!configUrl=https://raw.githubusercontent.com/Hosybinh/Module-Shadowrocket/refs/heads/main/Module/AIO.conf
 #!icon=https://module-ios.netlify.app/assets/img/shadowrocket.webp
 #!howtouse=Shadowrocket
-#Shadowrocket Configuration - ALL IN ONE
+#Shadowrocket Module - ALL IN ONE
 
 [General]
 bypass-system = true
