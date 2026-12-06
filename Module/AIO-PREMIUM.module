@@ -121,14 +121,14 @@ Spotify_JSON = type=http-request, pattern=^https:\/\/(spclient\.wg\.spotify\.com
 Spotify_Proto = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:\d+)?)\/(?:bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize)$, requires-body=1, binary-body-mode=1, max-size=0, script-path=https://raw.githubusercontent.com/app2smile/rules/df6366a7024e0b3f0aa3510c5b791eea6f3cba89/js/spotify-proto.js, script-update-interval=0
 Spotify_Premium = type=http-response, pattern=^https?:\/\/(api\.spotify\.com\/v1\/me|.*spclient.*\.spotify\.com(:443)?\/(identity\/v3\/me|device-capabilities\/v1\/capabilities|user-attributes\/v\d+\/attributes|melody\/v1\/check_license)), requires-body=1, max-size=-1, timeout=30, script-path=https://raw.githubusercontent.com/Hosybinh/Module-Shadowrocket/refs/heads/main/Module/js/spotify.js?v=3.2.6
 
-#LocketGold
+# 💛 LocketGold (Quay video 45s, bộ lọc dazz cam, camera theme, icon pack, up video ảnh chất lượng cao, Custom Captions & Khung viền VIP)
 #hostname = api.revenuecat.com, firebaseremoteconfig.googleapis.com
 revenuecat = type=http-response, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$), script-path=https://raw.githubusercontent.com/Hosybinh/hosybinh.github.io/refs/heads/main/module/js/LocketVip.js, requires-body=true, max-size=-1, timeout=60
 deleteHeader = type=http-request, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers), script-path=https://raw.githubusercontent.com/Hosybinh/hosybinh.github.io/refs/heads/main/module/js/deleteHeader.js, timeout=60
 locket_rc = type=http-response, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+, script-path=https://raw.githubusercontent.com/Hosybinh/hosybinh.github.io/refs/heads/main/module/js/LocketUnlocked.v2.js, requires-body=true, max-size=-1, timeout=60, script-update-interval=0
 #************************************#
 
-#RevenueCatVip
+#  RevenueCatVip ( 70+ App VIP trọn đời)
 #hostname = api.revenuecat.com
 RevenueCatVip = type=http-response, pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com\/.+\/(receipts$|subscribers\/[^/]+$), script-path=https://raw.githubusercontent.com/long788/Module_IOS/refs/heads/main/js/revenuecat.js, requires-body=true, max-size=-1, timeout=60
 #RevenueCatDeleteHeader = type=http-request, pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com\/.+\/(receipts|subscribers), script-path=https://raw.githubusercontent.com/Hosybinh/hosybinh.github.io/refs/heads/main/module/js/deleteHeader.js, timeout=60
