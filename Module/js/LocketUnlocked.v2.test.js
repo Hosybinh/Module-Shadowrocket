@@ -670,6 +670,29 @@
                 ]
             },
             {
+                section: "🧪 Test GIF Background",
+                items: [
+                    // BG 1: bỏ colors, chỉ để image string
+                    {"overlay_id": "caption:test_bg_1_image", "source": "remote", "caption": {"type": "static_content", "max_lines": 1, "text": "BG 1 (image str)", "text_color": "#FFFFFF", "background": {"image": TEST_GIF_URL}}},
+                    // BG 2: bỏ colors, chỉ để image_url string
+                    {"overlay_id": "caption:test_bg_2_image_url", "source": "remote", "caption": {"type": "static_content", "max_lines": 1, "text": "BG 2 (image_url)", "text_color": "#FFFFFF", "background": {"image_url": TEST_GIF_URL}}},
+                    // BG 3: bỏ colors, chỉ để url string
+                    {"overlay_id": "caption:test_bg_3_url", "source": "remote", "caption": {"type": "static_content", "max_lines": 1, "text": "BG 3 (url)", "text_color": "#FFFFFF", "background": {"url": TEST_GIF_URL}}},
+                    // BG 4: giống schema icon -> type="image", data=url
+                    {"overlay_id": "caption:test_bg_4_type_image_data", "source": "remote", "caption": {"type": "static_content", "max_lines": 1, "text": "BG 4 (type:image/data)", "text_color": "#FFFFFF", "background": {"type": "image", "data": TEST_GIF_URL}}},
+                    // BG 5: type="image", url=url
+                    {"overlay_id": "caption:test_bg_5_type_image_url", "source": "remote", "caption": {"type": "static_content", "max_lines": 1, "text": "BG 5 (type:image/url)", "text_color": "#FFFFFF", "background": {"type": "image", "url": TEST_GIF_URL}}},
+                    // BG 6: type="gif"
+                    {"overlay_id": "caption:test_bg_6_type_gif", "source": "remote", "caption": {"type": "static_content", "max_lines": 1, "text": "BG 6 (type:gif)", "text_color": "#FFFFFF", "background": {"type": "gif", "data": TEST_GIF_URL, "url": TEST_GIF_URL}}},
+                    // BG 7: colors rỗng + image/image_url
+                    {"overlay_id": "caption:test_bg_7_empty_colors", "source": "remote", "caption": {"type": "static_content", "max_lines": 1, "text": "BG 7 (colors:[])", "text_color": "#FFFFFF", "background": {"colors": [], "image": TEST_GIF_URL, "image_url": TEST_GIF_URL}}},
+                    // BG 8 (đối chứng): thử ảnh PNG tĩnh xem background có nhận ảnh không
+                    {"overlay_id": "caption:test_bg_8_png_control", "source": "remote", "caption": {"type": "static_content", "max_lines": 1, "text": "BG 8 (PNG control)", "text_color": "#FFFFFF", "background": {"type": "image", "data": TEST_PNG_URL, "image": TEST_PNG_URL, "image_url": TEST_PNG_URL}}},
+                    // BG 9: đặt field ở cấp caption
+                    {"overlay_id": "caption:test_bg_9_caption_level", "source": "remote", "caption": {"type": "static_content", "max_lines": 1, "text": "BG 9 (caption level)", "text_color": "#FFFFFF", "background_image": TEST_GIF_URL, "background_url": TEST_GIF_URL, "background": {"colors": []}}}
+                ]
+            },
+            {
                 section: "⚙️ Tính năng & General",
                 items: [
                     {"overlay_id": "caption:standard", "source": "local", "caption": {"type": "standard"}},
